@@ -1,0 +1,142 @@
+{
+  "pre_training": {
+    "phase": "pre_training",
+    "timestamp": "2026-06-15T11:51:47.249915+00:00",
+    "fixture_source": "/home/myadmin/projects/intelligent-phishing-url-classifier/experiments/fixtures/requirements_test_data.json",
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "url_feature_extraction",
+        "passed": true,
+        "checks_run": 30,
+        "fixture_cases": 5,
+        "failures": []
+      },
+      {
+        "name": "evaluation_confusion_matrix_and_false_negatives",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "fastapi_predict_endpoint",
+        "passed": true,
+        "endpoint": "/predict",
+        "failures": []
+      },
+      {
+        "name": "cli_module_available",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "failed_checks": []
+  },
+  "post_training": {
+    "phase": "post_training",
+    "timestamp": "2026-06-15T11:52:28.516339+00:00",
+    "fixture_source": "/home/myadmin/projects/intelligent-phishing-url-classifier/experiments/fixtures/requirements_test_data.json",
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "url_feature_extraction",
+        "passed": true,
+        "checks_run": 30,
+        "fixture_cases": 5,
+        "failures": []
+      },
+      {
+        "name": "evaluation_confusion_matrix_and_false_negatives",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "fastapi_predict_endpoint",
+        "passed": true,
+        "endpoint": "/predict",
+        "failures": []
+      },
+      {
+        "name": "cli_module_available",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "model_classifies_phishing_vs_legitimate",
+        "passed": true,
+        "phishing_detection_rate": 1.0,
+        "legitimate_accuracy": 0.5,
+        "phishing_samples_tested": 4,
+        "legitimate_samples_tested": 2,
+        "failures": []
+      },
+      {
+        "name": "cli_prediction_works",
+        "passed": true,
+        "test_url": "https://www.microsoft.com",
+        "failures": []
+      },
+      {
+        "name": "api_prediction_works",
+        "passed": true,
+        "test_url": "https://www.microsoft.com",
+        "failures": []
+      }
+    ],
+    "failed_checks": []
+  },
+  "summary": {
+    "total_experiments": 21,
+    "best_run_id": 2,
+    "ranking_priority": [
+      "lowest_false_negatives",
+      "highest_f1"
+    ],
+    "top_3_runs": [
+      {
+        "rank": 1,
+        "run_id": 2,
+        "model_type": "logistic_regression",
+        "hyperparameters": "{\"C\": 0.1}",
+        "feature_set": "all",
+        "feature_count": 15,
+        "accuracy": 0.843,
+        "precision": 0.76103500761035,
+        "recall": 1.0,
+        "f1": 0.8643042350907519,
+        "false_negatives": 0,
+        "false_negative_rate": 0.0,
+        "threshold": 0.30000000000000004
+      },
+      {
+        "rank": 2,
+        "run_id": 20,
+        "model_type": "random_forest",
+        "hyperparameters": "{\"n_estimators\": 100}",
+        "feature_set": "security_focused",
+        "feature_count": 10,
+        "accuracy": 0.916,
+        "precision": 0.8573883161512027,
+        "recall": 0.998,
+        "f1": 0.922365988909427,
+        "false_negatives": 1,
+        "false_negative_rate": 0.002,
+        "threshold": 0.2
+      },
+      {
+        "rank": 3,
+        "run_id": 6,
+        "model_type": "random_forest",
+        "hyperparameters": "{\"n_estimators\": 100}",
+        "feature_set": "all",
+        "feature_count": 15,
+        "accuracy": 0.915,
+        "precision": 0.855917667238422,
+        "recall": 0.998,
+        "f1": 0.9215143120960295,
+        "false_negatives": 1,
+        "false_negative_rate": 0.002,
+        "threshold": 0.30000000000000004
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "run_id": 5,
+  "model_type": "random_forest",
+  "hyperparameters": {
+    "n_estimators": 50
+  },
+  "feature_configuration": {
+    "feature_set": "all",
+    "feature_names": [
+      "url_length",
+      "domain_length",
+      "num_dots",
+      "num_hyphens",
+      "num_digits",
+      "num_slashes",
+      "num_query_params",
+      "has_at_symbol",
+      "has_ip_address",
+      "uses_https",
+      "subdomain_depth",
+      "tld_length",
+      "tld_trust_score",
+      "is_obfuscated_host",
+      "is_trusted_apex_domain"
+    ],
+    "feature_count": 15
+  },
+  "metrics": {
+    "accuracy": 0.898,
+    "precision": 0.8316666666666667,
+    "recall": 0.998,
+    "f1": 0.9072727272727272,
+    "false_negatives": 1,
+    "false_negative_rate": 0.002,
+    "false_positives": 101,
+    "false_positive_rate": 0.202,
+    "confusion_matrix": [
+      [
+        399,
+        101
+      ],
+      [
+        1,
+        499
+      ]
+    ],
+    "threshold": 0.25
+  }
+}

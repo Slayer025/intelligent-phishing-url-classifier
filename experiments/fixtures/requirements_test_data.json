@@ -1,0 +1,184 @@
+{
+  "description": "Automated requirement validation fixtures for experiment runs.",
+  "url_feature_checks": [
+    {
+      "id": "legitimate_https",
+      "url": "https://www.microsoft.com/en-us/",
+      "expected": {
+        "url_length": 32,
+        "domain_length": 13,
+        "num_dots": 2,
+        "num_hyphens": 1,
+        "num_digits": 0,
+        "num_slashes": 4,
+        "num_query_params": 0,
+        "has_at_symbol": 0,
+        "has_ip_address": 0,
+        "uses_https": 1,
+        "subdomain_depth": 1,
+        "tld_length": 3,
+        "tld_trust_score": 0,
+        "is_obfuscated_host": 0,
+        "is_trusted_apex_domain": 0
+      },
+      "required_keys": [
+        "url_length",
+        "num_dots",
+        "has_at_symbol",
+        "has_ip_address",
+        "subdomain_depth",
+        "tld_length"
+      ]
+    },
+    {
+      "id": "ip_host",
+      "url": "http://192.168.1.100/login",
+      "expected": {
+        "url_length": 26,
+        "domain_length": 0,
+        "num_dots": 3,
+        "num_hyphens": 0,
+        "num_digits": 10,
+        "num_slashes": 3,
+        "num_query_params": 0,
+        "has_at_symbol": 0,
+        "has_ip_address": 1,
+        "uses_https": 0,
+        "subdomain_depth": 0,
+        "tld_length": 0,
+        "tld_trust_score": 1,
+        "is_obfuscated_host": 1,
+        "is_trusted_apex_domain": 0
+      },
+      "required_keys": [
+        "url_length",
+        "num_dots",
+        "has_at_symbol",
+        "has_ip_address",
+        "subdomain_depth",
+        "tld_length"
+      ]
+    },
+    {
+      "id": "at_obfuscation",
+      "url": "http://google.com@evil.com/login",
+      "expected": {
+        "url_length": 32,
+        "domain_length": 8,
+        "num_dots": 2,
+        "num_hyphens": 0,
+        "num_digits": 0,
+        "num_slashes": 3,
+        "num_query_params": 0,
+        "has_at_symbol": 1,
+        "has_ip_address": 0,
+        "uses_https": 0,
+        "subdomain_depth": 0,
+        "tld_length": 3,
+        "tld_trust_score": 0,
+        "is_obfuscated_host": 1,
+        "is_trusted_apex_domain": 0
+      },
+      "required_keys": [
+        "url_length",
+        "num_dots",
+        "has_at_symbol",
+        "has_ip_address",
+        "subdomain_depth",
+        "tld_length"
+      ]
+    },
+    {
+      "id": "subdomain_tld",
+      "url": "https://docs.github.com/en/actions",
+      "expected": {
+        "url_length": 34,
+        "domain_length": 10,
+        "num_dots": 2,
+        "num_hyphens": 0,
+        "num_digits": 0,
+        "num_slashes": 4,
+        "num_query_params": 0,
+        "has_at_symbol": 0,
+        "has_ip_address": 0,
+        "uses_https": 1,
+        "subdomain_depth": 1,
+        "tld_length": 3,
+        "tld_trust_score": 0,
+        "is_obfuscated_host": 0,
+        "is_trusted_apex_domain": 0
+      },
+      "required_keys": [
+        "url_length",
+        "num_dots",
+        "has_at_symbol",
+        "has_ip_address",
+        "subdomain_depth",
+        "tld_length"
+      ]
+    },
+    {
+      "id": "suspicious_tld",
+      "url": "http://paypal-login-secure-update.tk",
+      "expected": {
+        "url_length": 36,
+        "domain_length": 29,
+        "num_dots": 1,
+        "num_hyphens": 3,
+        "num_digits": 0,
+        "num_slashes": 2,
+        "num_query_params": 0,
+        "has_at_symbol": 0,
+        "has_ip_address": 0,
+        "uses_https": 0,
+        "subdomain_depth": 0,
+        "tld_length": 2,
+        "tld_trust_score": 1,
+        "is_obfuscated_host": 0,
+        "is_trusted_apex_domain": 0
+      },
+      "required_keys": [
+        "url_length",
+        "num_dots",
+        "has_at_symbol",
+        "has_ip_address",
+        "subdomain_depth",
+        "tld_length"
+      ]
+    }
+  ],
+  "classification_samples": [
+    {
+      "id": "trusted_apex",
+      "url": "https://google.com",
+      "label": 0
+    },
+    {
+      "id": "trusted_microsoft",
+      "url": "https://www.microsoft.com",
+      "label": 0
+    },
+    {
+      "id": "attack_at_obfuscation",
+      "url": "http://google.com@evil.com/login",
+      "label": 1
+    },
+    {
+      "id": "attack_ip_host",
+      "url": "http://192.168.1.100/login",
+      "label": 1
+    },
+    {
+      "id": "attack_suspicious_tld",
+      "url": "http://paypal-login-secure-update.tk",
+      "label": 1
+    },
+    {
+      "id": "attack_brand_impersonation",
+      "url": "http://apple-id-verify.ga",
+      "label": 1
+    }
+  ],
+  "cli_test_url": "https://www.microsoft.com",
+  "api_endpoint": "/predict"
+}

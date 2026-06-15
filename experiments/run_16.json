@@ -1,0 +1,44 @@
+{
+  "run_id": 16,
+  "model_type": "logistic_regression",
+  "hyperparameters": {
+    "C": 0.1
+  },
+  "feature_configuration": {
+    "feature_set": "security_focused",
+    "feature_names": [
+      "has_at_symbol",
+      "has_ip_address",
+      "tld_trust_score",
+      "is_obfuscated_host",
+      "is_trusted_apex_domain",
+      "subdomain_depth",
+      "uses_https",
+      "url_length",
+      "num_dots",
+      "num_hyphens"
+    ],
+    "feature_count": 10
+  },
+  "metrics": {
+    "accuracy": 0.848,
+    "precision": 0.7710280373831776,
+    "recall": 0.99,
+    "f1": 0.8669001751313485,
+    "false_negatives": 5,
+    "false_negative_rate": 0.01,
+    "false_positives": 147,
+    "false_positive_rate": 0.294,
+    "confusion_matrix": [
+      [
+        353,
+        147
+      ],
+      [
+        5,
+        495
+      ]
+    ],
+    "threshold": 0.3500000000000001
+  }
+}
