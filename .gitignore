@@ -1,0 +1,46 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local caches
+.cache/
+
+
+# Local data artifacts (keep committed training CSV; ignore large raw exports)
+data/*.parquet
+data/*.json
+data/phishtank_online_valid.csv
+data/unb_benign_urls.csv
+data/phishtank_online_valid.csv.gz

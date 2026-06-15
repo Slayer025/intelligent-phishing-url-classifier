@@ -1,0 +1,74 @@
+{
+  "test_metrics": {
+    "split_name": "after",
+    "accuracy": 0.9823182711198428,
+    "precision": 0.9744094488188977,
+    "recall": 0.99,
+    "f1": 0.9821428571428571,
+    "false_negatives": 5,
+    "false_negative_rate": 0.01,
+    "false_positives": 13,
+    "false_positive_rate": 0.025096525096525095,
+    "confusion_matrix": [
+      [
+        505,
+        13
+      ],
+      [
+        5,
+        495
+      ]
+    ],
+    "threshold": 0.30000000000000004
+  },
+  "predictions": {
+    "https://google.com": {
+      "url": "https://google.com",
+      "prediction": "legitimate",
+      "risk_score": 2,
+      "probability": 0.0249
+    },
+    "https://amazon.com": {
+      "url": "https://amazon.com",
+      "prediction": "legitimate",
+      "risk_score": 2,
+      "probability": 0.0249
+    },
+    "https://github.com": {
+      "url": "https://github.com",
+      "prediction": "legitimate",
+      "risk_score": 2,
+      "probability": 0.0249
+    },
+    "https://microsoft.com": {
+      "url": "https://microsoft.com",
+      "prediction": "legitimate",
+      "risk_score": 28,
+      "probability": 0.2817
+    },
+    "https://stackoverflow.com": {
+      "url": "https://stackoverflow.com",
+      "prediction": "phishing",
+      "risk_score": 79,
+      "probability": 0.7941
+    },
+    "http://paypal-login-secure-update.tk": {
+      "url": "http://paypal-login-secure-update.tk",
+      "prediction": "phishing",
+      "risk_score": 92,
+      "probability": 0.92
+    },
+    "http://google.com@evil.com/login": {
+      "url": "http://google.com@evil.com/login",
+      "prediction": "phishing",
+      "risk_score": 93,
+      "probability": 0.9343
+    },
+    "http://192.168.1.100/login": {
+      "url": "http://192.168.1.100/login",
+      "prediction": "phishing",
+      "risk_score": 88,
+      "probability": 0.88
+    }
+  }
+}
